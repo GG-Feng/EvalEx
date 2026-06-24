@@ -73,8 +73,8 @@ public class DefaultEvaluationValueConverter implements EvaluationValueConverter
       return EvaluationValue.NULL_VALUE;
     }
 
-    if (object instanceof EvaluationValue) {
-      return (EvaluationValue) object;
+    if (object instanceof EvaluationValue value) {
+      return value;
     }
 
     for (ConverterIfc converter : converters) {

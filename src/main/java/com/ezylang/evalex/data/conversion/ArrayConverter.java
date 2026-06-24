@@ -29,8 +29,8 @@ public class ArrayConverter implements ConverterIfc {
 
     if (object.getClass().isArray()) {
       list = convertArray(object, configuration);
-    } else if (object instanceof List) {
-      list = convertList((List<?>) object, configuration);
+    } else if (object instanceof List<?> list1) {
+      list = convertList(list1, configuration);
     } else {
       throw illegalArgument(object);
     }
@@ -51,22 +51,22 @@ public class ArrayConverter implements ConverterIfc {
   }
 
   private List<EvaluationValue> convertArray(Object array, ExpressionConfiguration configuration) {
-    if (array instanceof int[]) {
-      return convertIntArray((int[]) array, configuration);
-    } else if (array instanceof long[]) {
-      return convertLongArray((long[]) array, configuration);
-    } else if (array instanceof double[]) {
-      return convertDoubleArray((double[]) array, configuration);
-    } else if (array instanceof float[]) {
-      return convertFloatArray((float[]) array, configuration);
-    } else if (array instanceof short[]) {
-      return convertShortArray((short[]) array, configuration);
-    } else if (array instanceof char[]) {
-      return convertCharArray((char[]) array, configuration);
-    } else if (array instanceof byte[]) {
-      return convertByteArray((byte[]) array, configuration);
-    } else if (array instanceof boolean[]) {
-      return convertBooleanArray((boolean[]) array, configuration);
+    if (array instanceof int[] ints) {
+      return convertIntArray(ints, configuration);
+    } else if (array instanceof long[] longs) {
+      return convertLongArray(longs, configuration);
+    } else if (array instanceof double[] doubles) {
+      return convertDoubleArray(doubles, configuration);
+    } else if (array instanceof float[] floats) {
+      return convertFloatArray(floats, configuration);
+    } else if (array instanceof short[] shorts) {
+      return convertShortArray(shorts, configuration);
+    } else if (array instanceof char[] chars) {
+      return convertCharArray(chars, configuration);
+    } else if (array instanceof byte[] bytes) {
+      return convertByteArray(bytes, configuration);
+    } else if (array instanceof boolean[] booleans) {
+      return convertBooleanArray(booleans, configuration);
     } else {
       return convertObjectArray((Object[]) array, configuration);
     }

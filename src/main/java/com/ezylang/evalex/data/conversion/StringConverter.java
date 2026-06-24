@@ -25,10 +25,10 @@ public class StringConverter implements ConverterIfc {
   public EvaluationValue convert(Object object, ExpressionConfiguration configuration) {
     String string;
 
-    if (object instanceof CharSequence) {
-      string = ((CharSequence) object).toString();
-    } else if (object instanceof Character) {
-      string = ((Character) object).toString();
+    if (object instanceof CharSequence sequence) {
+      string = sequence.toString();
+    } else if (object instanceof Character character) {
+      string = character.toString();
     } else {
       throw illegalArgument(object);
     }

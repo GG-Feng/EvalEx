@@ -33,20 +33,20 @@ public class DateTimeConverter implements ConverterIfc {
 
     Instant instant;
 
-    if (object instanceof Instant) {
-      instant = (Instant) object;
-    } else if (object instanceof ZonedDateTime) {
-      instant = ((ZonedDateTime) object).toInstant();
-    } else if (object instanceof OffsetDateTime) {
-      instant = ((OffsetDateTime) object).toInstant();
-    } else if (object instanceof LocalDate) {
-      instant = ((LocalDate) object).atStartOfDay().atZone(configuration.getZoneId()).toInstant();
-    } else if (object instanceof LocalDateTime) {
-      instant = ((LocalDateTime) object).atZone(configuration.getZoneId()).toInstant();
-    } else if (object instanceof Date) {
-      instant = ((Date) object).toInstant();
-    } else if (object instanceof Calendar) {
-      instant = ((Calendar) object).toInstant();
+    if (object instanceof Instant instant1) {
+      instant = instant1;
+    } else if (object instanceof ZonedDateTime time2) {
+      instant = time2.toInstant();
+    } else if (object instanceof OffsetDateTime time1) {
+      instant = time1.toInstant();
+    } else if (object instanceof LocalDate date1) {
+      instant = date1.atStartOfDay().atZone(configuration.getZoneId()).toInstant();
+    } else if (object instanceof LocalDateTime time) {
+      instant = time.atZone(configuration.getZoneId()).toInstant();
+    } else if (object instanceof Date date) {
+      instant = date.toInstant();
+    } else if (object instanceof Calendar calendar) {
+      instant = calendar.toInstant();
     } else {
       throw illegalArgument(object);
     }

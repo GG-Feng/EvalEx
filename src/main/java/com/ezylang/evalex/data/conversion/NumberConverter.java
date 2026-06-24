@@ -27,22 +27,22 @@ public class NumberConverter implements ConverterIfc {
   public EvaluationValue convert(Object object, ExpressionConfiguration configuration) {
     BigDecimal bigDecimal;
 
-    if (object instanceof BigDecimal) {
-      bigDecimal = (BigDecimal) object;
-    } else if (object instanceof BigInteger) {
-      bigDecimal = new BigDecimal((BigInteger) object, configuration.getMathContext());
-    } else if (object instanceof Double) {
-      bigDecimal = new BigDecimal(Double.toString((double) object), configuration.getMathContext());
-    } else if (object instanceof Float) {
-      bigDecimal = BigDecimal.valueOf((float) object);
-    } else if (object instanceof Integer) {
-      bigDecimal = BigDecimal.valueOf((int) object);
-    } else if (object instanceof Long) {
-      bigDecimal = BigDecimal.valueOf((long) object);
-    } else if (object instanceof Short) {
-      bigDecimal = BigDecimal.valueOf((short) object);
-    } else if (object instanceof Byte) {
-      bigDecimal = BigDecimal.valueOf((byte) object);
+    if (object instanceof BigDecimal decimal) {
+      bigDecimal = decimal;
+    } else if (object instanceof BigInteger integer1) {
+      bigDecimal = new BigDecimal(integer1, configuration.getMathContext());
+    } else if (object instanceof Double double1) {
+      bigDecimal = new BigDecimal(Double.toString(double1), configuration.getMathContext());
+    } else if (object instanceof Float float1) {
+      bigDecimal = BigDecimal.valueOf(float1);
+    } else if (object instanceof Integer integer) {
+      bigDecimal = BigDecimal.valueOf(integer);
+    } else if (object instanceof Long long1) {
+      bigDecimal = BigDecimal.valueOf(long1);
+    } else if (object instanceof Short short1) {
+      bigDecimal = BigDecimal.valueOf(short1);
+    } else if (object instanceof Byte byte1) {
+      bigDecimal = BigDecimal.valueOf(byte1);
     } else {
       throw illegalArgument(object);
     }
